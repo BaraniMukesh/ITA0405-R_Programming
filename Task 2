@@ -1,0 +1,40 @@
+# Create Farm Information
+farm <- data.frame(
+  farm_id = c("F001", "F002"),
+  farm_name = c("Green Farm", "Sunrise Farm"),
+  owner_name = c("Ravi", "Kumar"),
+  location = c("Chennai", "Madurai"),
+  stringsAsFactors = FALSE
+)
+
+# Create Field Information
+field <- data.frame(
+  field_id = c("FL001", "FL002", "FL003"),
+  farm_id = c("F001", "F001", "F002"),
+  field_name = c("Field A", "Field B", "Field C"),
+  area = c(2.5, 3.0, 4.5),
+  soil_type = c("Clay", "Loam", "Sandy"),
+  crop = c("Rice", "Tomato", "Wheat"),
+  stringsAsFactors = FALSE
+)
+
+# Display Farm Details
+print(farm)
+
+# Display Field Details
+print(field)
+
+# Check Unique Farm IDs
+print(unique(farm$farm_id))
+
+# Check Total Field Area
+print(sum(field$area))
+
+# Count Fields in Each Farm
+print(table(field$farm_id))
+
+# Combine Farm and Field Details
+result <- merge(field, farm, by = "farm_id")
+
+# Display Final Result
+print(result)
