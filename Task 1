@@ -1,0 +1,40 @@
+# Smart Agriculture and Crop Monitoring System
+
+# Create Farm Data
+farms <- data.frame(
+  farm_id = c("F001", "F002"),
+  farm_name = c("Green Valley Farm", "Sunrise Farm"),
+  location = c("Chennai", "Tiruvallur"),
+  area_ha = c(5.5, 8.0),
+  stringsAsFactors = FALSE
+)
+
+# Create Field Data
+fields <- data.frame(
+  field_id = c("FL001", "FL002", "FL003"),
+  farm_id = c("F001", "F001", "F002"),
+  field_name = c("North Field", "South Field", "East Field"),
+  crop = c("Rice", "Tomato", "Groundnut"),
+  area_ha = c(2.0, 3.5, 8.0),
+  stringsAsFactors = FALSE
+)
+
+# Display Farm Data
+print(farms)
+
+# Display Field Data
+print(fields)
+
+# Combine Farm and Field Data
+farm_details <- merge(fields, farms, by = "farm_id")
+
+# Display Combined Data
+print(farm_details)
+
+# Calculate Total Agricultural Area
+total_area <- sum(fields$area_ha)
+print(total_area)
+
+# Count Number of Fields
+total_fields <- nrow(fields)
+print(total_fields)
