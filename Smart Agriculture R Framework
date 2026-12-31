@@ -1,0 +1,38 @@
+# Smart Agriculture R Framework
+
+# Create farm data
+farm <- data.frame(
+  Farm_ID = c(1, 2, 3),
+  Farm_Name = c("Green Farm", "Sun Farm", "Agri Farm"),
+  Crop = c("Rice", "Wheat", "Maize"),
+  Soil_Moisture = c(65, 35, 50),
+  Temperature = c(28, 32, 30)
+)
+
+# Function to check irrigation
+check_irrigation <- function(moisture) {
+  if (moisture < 40) {
+    return("Irrigation Needed")
+  } else {
+    return("Sufficient Water")
+  }
+}
+
+# Integrate irrigation results
+farm$Irrigation <- sapply(
+  farm$Soil_Moisture,
+  check_irrigation
+)
+
+# Display complete framework
+print(farm)
+
+# Test the framework
+stopifnot(nrow(farm) == 3)
+stopifnot(all(farm$Soil_Moisture >= 0))
+
+cat("\nAll tests passed successfully!")
+
+# Refine: Display farms needing irrigation
+cat("\nFarms needing irrigation:\n")
+print(farm[farm$Soil_Moisture < 40, ])
